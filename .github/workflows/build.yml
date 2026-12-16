@@ -37,7 +37,7 @@ jobs:
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
-          sed -i 's/jvmTarget = "17"/jvmTarget = "1.8"/' app/build.gradle.kts
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
           gradle --no-daemon assembleDebug
 
       - name: Upload APK
